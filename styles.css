@@ -397,57 +397,36 @@ a:hover {
     color: var(--color-text-secondary);
 }
 
-/* Core Competencies */
-.competency {
-    margin-bottom: 24px;
-    padding: 20px;
+/* How I Work */
+.principle {
+    margin-bottom: 16px;
+    padding: 16px 20px;
     background-color: var(--color-bg-subtle);
     border-radius: 8px;
 }
 
-.competency:last-child {
+.principle:last-child {
     margin-bottom: 0;
 }
 
-.competency h3 {
+.principle h3 {
     font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 
-.competency-context {
-    font-size: 0.8125rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 12px;
-}
-
-.competency-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.problem-solution {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-}
-
-.problem-solution .label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-primary);
-    min-width: 70px;
-    flex-shrink: 0;
-    padding-top: 2px;
-}
-
-.problem-solution p {
+.principle p {
     font-size: 0.9375rem;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--color-text);
+    word-break: keep-all;
+}
+
+.project-period {
+    margin-left: 8px;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
 }
 
 /* Education */
@@ -856,14 +835,6 @@ a:hover {
         gap: 4px;
     }
 
-    .problem-solution {
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .problem-solution .label {
-        min-width: auto;
-    }
 
     .education-item {
         flex-direction: column;
@@ -961,7 +932,7 @@ a:hover {
         break-inside: avoid;
     }
 
-    .competency {
+    .principle {
         break-inside: avoid;
         background-color: #f9fafb !important;
     }

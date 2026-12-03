@@ -33,12 +33,174 @@
             </svg>
         </button>
     </div>
-    <div class="nav-updated">Last Updated: 2026.10</div>
+    <div class="nav-updated">Last Updated: 2026.12</div>
 </nav>
 <div class="container">
     <header class="portfolio-header">
         <h1 class="portfolio-title">Portfolio</h1>
     </header>
+
+    <!-- 통합 유통물류 시스템 -->
+    <section class="portfolio-item">
+        <div class="portfolio-item-header">
+            <div class="portfolio-item-title">
+                <h2>통합 유통물류 시스템</h2>
+                <span class="portfolio-badge">STL</span>
+            </div>
+            <p class="portfolio-item-subtitle">고객사 4곳이 각자 다른 시스템에서 처리하던 창고 작업을 하나로 합친 시스템과 주문관리 시스템(OMS) 재구성</p>
+            <div class="portfolio-meta">
+                <span class="portfolio-period">2026.10 ~ 현재</span>
+                <span class="portfolio-team">설계, 개발</span>
+                <span class="portfolio-team">2026.12 운영 전환</span>
+            </div>
+        </div>
+        <ul class="portfolio-highlights">
+            <li>창고 시스템 4개 → 통합 시스템 1개 (2026.12 운영 전환)</li>
+            <li>서비스 코드의 고객사 분기를 구조 규칙 테스트로 금지</li>
+        </ul>
+        <div class="portfolio-item-content">
+            <div class="portfolio-section">
+                <h3>개요</h3>
+                <p>고객사 4곳의 창고 작업(입고, 출고, 재고, PDA)을 레거시 시스템 4개가 따로 처리해, 같은 수정을 시스템마다 다시 반영해야 했음. 창고 작업과 재고는 통합 시스템 하나로 합치고, 주문과 정산은 주문관리 시스템(OMS)이 맡는 구조로 개발해 2026.12 운영 전환.</p>
+            </div>
+            <div class="portfolio-section">
+                <h3>역할</h3>
+                <p>시스템 경계와 연동 방식 설계, 고객사별 차이 처리 구조 설계, CI 필수 검사 구성, 레거시 4곳의 전환 계획 수립. 설계 결정은 문서로 남기고 이 문서를 기준으로 동료와 함께 개발. 기존 ERP를 OMS로 바꾸는 작업은 기획, 설계, 리뷰 담당.</p>
+            </div>
+            <div class="portfolio-section">
+                <h3>담당 업무</h3>
+                <ul class="portfolio-tasks">
+                    <li>통합 시스템과 OMS의 역할 분리, 연동 방식 설계</li>
+                    <li>고객사별 차이를 처리하는 규칙 구조 설계</li>
+                    <li>구조 규칙, 통합, 계약, 시나리오 테스트를 CI 필수 검사로 구성</li>
+                    <li>레거시 4곳에서 통합 시스템으로 옮기는 전환 계획 수립</li>
+                    <li>OMS 재구성 기획, 설계, 리뷰</li>
+                </ul>
+            </div>
+            <div class="portfolio-section">
+                <h3>주요 설계</h3>
+                <div class="portfolio-achievements">
+                    <div class="achievement-card">
+                        <h4>시스템 경계와 연동</h4>
+                        <ul>
+                            <li>OMS가 출고요청을 보내면 통합 시스템이 받을지 거절할지 정하고, 그 뒤 창고 작업은 전부 통합 시스템이 처리</li>
+                            <li>출고요청만 동기 API로 받고, 상품정보, 입고예정, 출고상태, 재고흐름 등 나머지 연동은 MSK 이벤트로 처리</li>
+                            <li>이벤트는 아웃박스를 거쳐 발행해 DB 커밋과 이벤트 발행의 불일치 방지</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>고객사별 차이 처리</h4>
+                        <ul>
+                            <li>서비스는 하나로 두고, 고객사마다 갈리는 지점만 규칙 인터페이스로 분리</li>
+                            <li>고객사 규칙 설정으로 구현체를 고르고, 새 고객사는 기본 규칙으로 시작</li>
+                            <li>서비스 코드의 고객사 분기는 구조 규칙 테스트로 금지</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>테스트 전략</h4>
+                        <ul>
+                            <li>적용: 실패하는 테스트를 먼저 쓰고 통과할 만큼만 구현, 구조 변경과 동작 변경은 커밋 분리</li>
+                            <li>적용: 레이어 의존 방향, 서비스 의존성 개수, 고객사 분기 금지 규칙을 Konsist 테스트로 검사</li>
+                            <li>적용: 테스트 건너뛰기와 CI의 테스트 제외 설정을 테스트로 차단</li>
+                            <li>적용: Testcontainers로 실제 MySQL에서 통합 테스트와 동시성 테스트, API 문서와 Postman 컬렉션 일치 검사</li>
+                            <li>적용: 입고, 재고 조정, 보충, 출고, 반품, 세트 작업 흐름을 처음부터 끝까지 API로 실행하는 시나리오 테스트</li>
+                            <li>도입 예정: OMS와 게이트웨이로 보내는 메시지를 골든 파일로 고정해 글자 단위 비교</li>
+                            <li>도입 예정: 재고와 출고 계산 코드에 뮤테이션 테스트(PIT) 적용</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>운영 전환 계획</h4>
+                        <ul>
+                            <li>전환 시점 재고, 홀딩 수량, 대기 건을 고객사별로 레거시와 대조하는 이관 절차</li>
+                            <li>연동 모드는 서버 설정으로 바꾸고, 고객사별 연동 기능은 DB 설정으로 켜고 끔 (재배포 없음)</li>
+                            <li>전환 첫날 레거시 복귀 절차 준비</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-tech">
+                <span class="tag">Kotlin</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">JPA</span>
+                <span class="tag">QueryDSL</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Flyway</span>
+                <span class="tag">Amazon MSK</span>
+                <span class="tag">Konsist</span>
+                <span class="tag">Testcontainers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 멀티테넌트 구조 전환 -->
+    <section class="portfolio-item">
+        <div class="portfolio-item-header">
+            <div class="portfolio-item-title">
+                <h2>멀티테넌트 구조 전환</h2>
+                <span class="portfolio-badge">STL</span>
+            </div>
+            <p class="portfolio-item-subtitle">고객사 전용 유통물류 시스템을 여러 고객사가 함께 쓰는 공용 시스템으로 전환, 이후 OMS로 재구성</p>
+            <div class="portfolio-meta">
+                <span class="portfolio-period">2026.09 ~ 2026.10</span>
+                <span class="portfolio-team">1명 (단독)</span>
+            </div>
+        </div>
+        <ul class="portfolio-highlights">
+            <li>고객사 조건이 빠진 조회와 쓰기를 PR 단계에서 자동 검출</li>
+        </ul>
+        <div class="portfolio-item-content">
+            <div class="portfolio-section">
+                <h3>개요</h3>
+                <p>고객사마다 시스템을 따로 운영해 서버 비용과 기능 수정 작업이 고객사 수만큼 증가. 하나로 합치려면 고객사 간 데이터가 섞이지 않는다는 보장 필요.</p>
+            </div>
+            <div class="portfolio-section">
+                <h3>역할</h3>
+                <p>기존 단일 고객사용 시스템을 기반으로 멀티테넌트 구조 전환을 단독 진행. 격리 설계, DB 마이그레이션, 검증 체계 구축까지 담당.</p>
+            </div>
+            <div class="portfolio-section">
+                <h3>담당 업무</h3>
+                <ul class="portfolio-tasks">
+                    <li>고객사 격리 설계 및 테이블 마이그레이션</li>
+                    <li>JPA, MyBatis 조회 경로 전반의 고객사 조건 적용</li>
+                    <li>접속 도메인 기반 고객사 판별과 로그인 연동</li>
+                    <li>격리 검증 테스트와 CI 구축</li>
+                </ul>
+            </div>
+            <div class="portfolio-section">
+                <h3>주요 성과</h3>
+                <div class="portfolio-achievements">
+                    <div class="achievement-card">
+                        <h4>행 단위 고객사 격리</h4>
+                        <ul>
+                            <li>업무 테이블에 고객사 구분 컬럼 추가, JPA는 트랜잭션 시작 시점에 고객사 필터 적용 (인터셉터, OSIV 방식은 비교 후 제외)</li>
+                            <li>MyBatis 조회의 고객사 조건 적용 방식을 하나로 통일</li>
+                            <li>고객사를 특정하지 못한 요청은 조회 차단</li>
+                            <li>운영자 계정도 고객사를 하나 선택해야 조회할 수 있도록 변경, 조회 조건이 빠져도 여러 고객사 데이터가 함께 조회되지 않음</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-card">
+                        <h4>격리 검증 체계</h4>
+                        <ul>
+                            <li>MySQL 전용 함수를 H2가 지원하지 않아 Testcontainers로 실제 MySQL을 띄워 격리 테스트</li>
+                            <li>매퍼 XML과 QueryDSL 조회를 모두 읽어, 고객사 테이블을 읽거나 쓰는데 고객사 조건이 없으면 실패</li>
+                            <li>고객사 조건을 넣은 매퍼 SQL 전체를 MySQL PREPARE로 문법 검사해 조건을 넣다가 깨진 SQL 검출</li>
+                            <li>기존 오류 목록을 기준선으로 두고 새 오류가 생기면 실패, PR마다 실행</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-tech">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">JPA</span>
+                <span class="tag">QueryDSL</span>
+                <span class="tag">MyBatis</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Testcontainers</span>
+                <span class="tag">GitHub Actions</span>
+            </div>
+        </div>
+    </section>
 
     <!-- 택배 연동 게이트웨이 -->
     <section class="portfolio-item">
@@ -112,75 +274,6 @@
                 <span class="tag">Redis Streams</span>
                 <span class="tag">AWS S3</span>
                 <span class="tag">AWS ECS</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- 멀티테넌트 구조 전환 -->
-    <section class="portfolio-item">
-        <div class="portfolio-item-header">
-            <div class="portfolio-item-title">
-                <h2>멀티테넌트 구조 전환</h2>
-                <span class="portfolio-badge">STL</span>
-            </div>
-            <p class="portfolio-item-subtitle">단일 고객사용 유통물류 시스템을 여러 고객사가 함께 쓰는 구조로 전환</p>
-            <div class="portfolio-meta">
-                <span class="portfolio-period">2026.09 ~ 현재</span>
-                <span class="portfolio-team">1명 (단독)</span>
-            </div>
-        </div>
-        <ul class="portfolio-highlights">
-            <li>격리 누락을 PR 단계에서 자동 검출</li>
-        </ul>
-        <div class="portfolio-item-content">
-            <div class="portfolio-section">
-                <h3>개요</h3>
-                <p>고객사마다 시스템을 따로 운영해 서버 비용과 기능 수정 작업이 고객사 수만큼 증가. 하나로 합치려면 고객사 간 데이터가 섞이지 않는다는 보장 필요.</p>
-            </div>
-            <div class="portfolio-section">
-                <h3>역할</h3>
-                <p>기존 단일 고객사용 시스템을 기반으로 멀티테넌트 구조 전환을 단독 진행. 격리 설계, DB 마이그레이션, 검증 체계 구축까지 담당.</p>
-            </div>
-            <div class="portfolio-section">
-                <h3>담당 업무</h3>
-                <ul class="portfolio-tasks">
-                    <li>고객사 격리 설계 및 테이블 마이그레이션</li>
-                    <li>JPA, MyBatis 조회 경로 전반의 고객사 조건 적용</li>
-                    <li>접속 도메인 기반 고객사 판별과 로그인 연동</li>
-                    <li>격리 검증 테스트와 CI 구축</li>
-                </ul>
-            </div>
-            <div class="portfolio-section">
-                <h3>주요 성과</h3>
-                <div class="portfolio-achievements">
-                    <div class="achievement-card">
-                        <h4>행 단위 고객사 격리</h4>
-                        <ul>
-                            <li>테이블 91개에 고객사 구분 컬럼 추가, JPA는 트랜잭션 시작 시점에 고객사 필터 적용 (인터셉터, OSIV 방식은 비교 후 제외)</li>
-                            <li>MyBatis 조회 55곳의 고객사 조건 적용 방식을 하나로 통일</li>
-                            <li>고객사를 특정하지 못한 요청은 조회 차단</li>
-                            <li>운영자 계정도 고객사를 하나 선택해야 조회할 수 있도록 변경, 조회 조건이 빠져도 여러 고객사 데이터가 함께 조회되지 않음</li>
-                        </ul>
-                    </div>
-                    <div class="achievement-card">
-                        <h4>격리 검증 체계</h4>
-                        <ul>
-                            <li>MySQL 전용 함수를 H2가 지원하지 않아 Testcontainers로 실제 MySQL을 띄워 격리 테스트</li>
-                            <li>매퍼 SQL 700개에 고객사 조건을 적용한 상태로 전수 문법 검사</li>
-                            <li>기존 오류 목록을 기준선으로 두고 새 오류가 생기면 실패, PR마다 실행</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-tech">
-                <span class="tag">Java</span>
-                <span class="tag">Spring Boot</span>
-                <span class="tag">JPA</span>
-                <span class="tag">QueryDSL</span>
-                <span class="tag">MyBatis</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Testcontainers</span>
-                <span class="tag">GitHub Actions</span>
             </div>
         </div>
     </section>
@@ -265,70 +358,6 @@
         </div>
     </section>
 
-    <!-- 통합 유통물류 시스템 -->
-    <section class="portfolio-item">
-        <div class="portfolio-item-header">
-            <div class="portfolio-item-title">
-                <h2>통합 유통물류 시스템 (개발 중)</h2>
-                <span class="portfolio-badge">STL</span>
-            </div>
-            <p class="portfolio-item-subtitle">고객사별로 따로 운영하던 창고 시스템 3개를 하나로 합치는 시스템</p>
-            <div class="portfolio-meta">
-                <span class="portfolio-period">2026.06 ~ 현재</span>
-            </div>
-        </div>
-        <div class="portfolio-item-content">
-            <div class="portfolio-section">
-                <h3>개요</h3>
-                <p>고객사 3곳의 창고 시스템을 따로 운영해, 같은 수정을 시스템마다 다시 반영해야 했음 (분리 이후 2.5개월간 최소 55건). 창고 작업과 재고는 하나의 시스템으로 합치고, 주문과 정산은 고객사별 ERP에 남기는 구조로 개발 중.</p>
-            </div>
-            <div class="portfolio-section">
-                <h3>역할</h3>
-                <p>시스템 경계와 연동 방식 설계, 고객사별 차이 처리 구조 설계, 테스트 관문 구성.</p>
-            </div>
-            <div class="portfolio-section">
-                <h3>주요 설계</h3>
-                <div class="portfolio-achievements">
-                    <div class="achievement-card">
-                        <h4>시스템 경계와 연동</h4>
-                        <ul>
-                            <li>출고요청만 동기 API로 받고, 상품정보, 입고예정, 출고상태, 재고흐름 등 나머지 연동은 MSK 이벤트로 처리</li>
-                            <li>이벤트는 아웃박스를 거쳐 발행해 DB 커밋과 이벤트 발행의 불일치 방지</li>
-                        </ul>
-                    </div>
-                    <div class="achievement-card">
-                        <h4>고객사별 차이 처리</h4>
-                        <ul>
-                            <li>서비스는 하나로 두고, 고객사마다 갈리는 지점만 규칙 인터페이스로 분리</li>
-                            <li>고객사 규칙 설정으로 구현체를 고르고, 새 고객사는 기본 규칙으로 시작</li>
-                            <li>서비스 코드의 고객사 분기는 구조 규칙 테스트로 금지</li>
-                        </ul>
-                    </div>
-                    <div class="achievement-card">
-                        <h4>테스트 전략</h4>
-                        <ul>
-                            <li>적용: 레이어 의존 방향, 서비스 의존성 개수, 고객사 분기 금지 규칙을 Konsist 테스트로 검사</li>
-                            <li>적용: 테스트 건너뛰기와 CI의 테스트 제외 설정을 테스트로 차단</li>
-                            <li>적용: Testcontainers로 실제 MySQL에서 통합 테스트, API 문서와 Postman 컬렉션 일치 검사</li>
-                            <li>도입 예정: ERP와 게이트웨이로 보내는 메시지를 골든 파일로 고정해 글자 단위 비교</li>
-                            <li>도입 예정: 재고와 출고 계산 코드에 뮤테이션 테스트(PIT) 적용</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-tech">
-                <span class="tag">Kotlin</span>
-                <span class="tag">Spring Boot</span>
-                <span class="tag">JPA</span>
-                <span class="tag">QueryDSL</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Amazon MSK</span>
-                <span class="tag">Konsist</span>
-                <span class="tag">Testcontainers</span>
-            </div>
-        </div>
-    </section>
-
     <!-- 일본 통관 시스템 -->
     <section class="portfolio-item">
         <div class="portfolio-item-header">
@@ -404,13 +433,11 @@
             <div class="portfolio-meta">
                 <span class="portfolio-period">2025.12 ~ 2026.09</span>
                 <span class="portfolio-team">백엔드 단독</span>
-                <span class="portfolio-team">일 최대 20만 건, 월 최대 100만 건</span>
             </div>
         </div>
         <ul class="portfolio-highlights">
-            <li>데이터 수집 성능 90% 개선 (30분 → 3분)</li>
-            <li>출고 스케줄러 CPU 사용률 90% → 20% 최적화</li>
-            <li>정산 프로세스 완전 자동화</li>
+            <li>데이터 수집 5만 건 기준 30분 → 3분</li>
+            <li>출고 집중 시 CPU 사용률 90% → 20%</li>
         </ul>
         <div class="portfolio-item-content">
             <div class="portfolio-section">
@@ -436,7 +463,7 @@
                         <h4>데이터 수집 성능 90% 개선</h4>
                         <ul>
                             <li>외부 API의 1회 호출당 99건 제한으로 5만 건 수집 시 500회 이상의 API 호출 필요</li>
-                            <li>성능 개선 단계별 발전 과정:
+                            <li>수집 방식 비교:
                                 <ul>
                                     <li>1단계: 동기 순차 방식 - 블로킹 I/O로 30분 소요</li>
                                     <li>2단계: ExecutorService 멀티스레드 - 병렬 처리로 속도는 개선되었으나 스레드 생성/관리 오버헤드 존재</li>
@@ -450,10 +477,9 @@
                     <div class="achievement-card">
                         <h4>정산 프로세스 자동화</h4>
                         <ul>
-                            <li>수작업 정산 프로세스 완전 자동화</li>
+                            <li>수작업 정산 프로세스 자동화</li>
                             <li>JPA에서 JdbcTemplate Batch Insert로 전환하여 대량 저장 성능 개선</li>
                             <li>출고-비용 OneToMany 관계에서 PK 생성 시점 문제로 배치 처리 불가 → 고유 ID를 별도 생성하여 배치 저장 구현</li>
-                            <li>일/월 단위 대용량 데이터 안정적 처리</li>
                         </ul>
                     </div>
                     <div class="achievement-card">
@@ -475,7 +501,7 @@
             </div>
             <div class="portfolio-tech">
                 <span class="tag">Kotlin</span>
-                <span class="tag">SpringBoot</span>
+                <span class="tag">Spring Boot</span>
                 <span class="tag">WebFlux</span>
                 <span class="tag">MySQL</span>
             </div>
