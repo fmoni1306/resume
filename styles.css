@@ -910,7 +910,7 @@ a:hover {
     }
 
     @page {
-        margin: 0;
+        margin: 1.2cm 1.5cm;
         size: A4;
     }
 
@@ -918,14 +918,14 @@ a:hover {
         background-color: #ffffff !important;
         color: #1f2937 !important;
         font-size: 11pt;
-        line-height: 1.5;
+        line-height: 1.45;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
     .container {
         max-width: 100%;
-        padding: 1.5cm;
+        padding: 0;
     }
 
     .header {
@@ -938,16 +938,22 @@ a:hover {
     }
 
     .section {
-        margin-bottom: 20pt;
-        break-inside: avoid;
+        margin-bottom: 14pt;
     }
 
     .section-title {
         font-size: 14pt;
+        break-after: avoid;
         border-bottom-color: #1f2937 !important;
     }
 
-    .experience {
+    .experience-header,
+    .experience-desc {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    .project {
         break-inside: avoid;
     }
 
@@ -986,11 +992,20 @@ a:hover {
     }
 
     .portfolio-item {
-        break-inside: avoid;
         background-color: #f9fafb !important;
     }
 
+    .portfolio-item-header {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    .portfolio-section h3 {
+        break-after: avoid;
+    }
+
     .achievement-card {
+        break-inside: avoid;
         background-color: #ffffff !important;
     }
 
