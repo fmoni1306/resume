@@ -47,7 +47,7 @@
                 <h2>통합 유통물류 시스템</h2>
                 <span class="portfolio-badge">STL</span>
             </div>
-            <p class="portfolio-item-subtitle">고객사 4곳이 각자 다른 시스템에서 처리하던 창고 작업을 하나로 합친 시스템과 주문관리 시스템(OMS) 재구성</p>
+            <p class="portfolio-item-subtitle">고객사마다 다른 시스템에서 처리하던 창고 작업을 하나로 합친 시스템과 주문관리 시스템(OMS) 재구성</p>
             <div class="portfolio-meta">
                 <span class="portfolio-period">2026.10 ~ 현재</span>
                 <span class="portfolio-team">설계, 개발</span>
@@ -55,18 +55,19 @@
             </div>
         </div>
         <ul class="portfolio-highlights">
-            <li>창고 시스템 4개 → 통합 시스템 1개 (2026.12 운영 전환)</li>
+            <li>월 200만 개 이상의 상품을 입출고하던 창고 시스템 4개 → 통합 시스템 1개 (2026.12 운영 전환)</li>
             <li>운영 전환 후 서버 내부 오류(500) 0건, 연동 메시지 발행 실패 0건</li>
+            <li>출고 이력 31만 건(상품 1,000만 개 이상)을 대조 차이 0으로 이관</li>
             <li>서비스 코드의 고객사 분기를 구조 규칙 테스트로 금지</li>
         </ul>
         <div class="portfolio-item-content">
             <div class="portfolio-section">
                 <h3>개요</h3>
-                <p>고객사 4곳의 창고 작업(입고, 출고, 재고, PDA)을 레거시 시스템 4개가 따로 처리해, 같은 수정을 시스템마다 다시 반영해야 했음. 창고 작업과 재고는 통합 시스템 하나로 합치고, 주문과 정산은 주문관리 시스템(OMS)이 맡는 구조로 개발해 2026.12 운영 전환.</p>
+                <p>고객사별 창고 작업(입고, 출고, 재고, PDA)을 레거시 시스템 4개가 따로 처리해, 같은 수정을 시스템마다 다시 반영해야 했음. 창고 작업과 재고는 통합 시스템 하나로 합치고, 주문과 정산은 주문관리 시스템(OMS)이 맡는 구조로 개발해 2026.12 운영 전환.</p>
             </div>
             <div class="portfolio-section">
                 <h3>역할</h3>
-                <p>시스템 경계와 연동 방식 설계, 고객사별 차이 처리 구조 설계, CI 필수 검사 구성, 레거시 4곳의 전환 계획 수립. 설계 결정은 문서로 남기고 이 문서를 기준으로 동료와 함께 개발. 기존 ERP를 OMS로 바꾸는 작업은 기획, 설계, 리뷰 담당.</p>
+                <p>시스템 경계와 연동 방식 설계, 고객사별 차이 처리 구조 설계, CI 필수 검사 구성, 레거시 전환 계획 수립. 설계 결정은 문서로 남기고 이 문서를 기준으로 동료와 함께 개발. 기존 ERP를 OMS로 바꾸는 작업은 기획, 설계, 리뷰 담당.</p>
             </div>
             <div class="portfolio-section">
                 <h3>담당 업무</h3>
@@ -74,7 +75,7 @@
                     <li>통합 시스템과 OMS의 역할 분리, 연동 방식 설계</li>
                     <li>고객사별 차이를 처리하는 규칙 구조 설계</li>
                     <li>구조 규칙, 통합, 계약, 시나리오 테스트를 CI 필수 검사로 구성</li>
-                    <li>레거시 4곳에서 통합 시스템으로 옮기는 전환 계획 수립</li>
+                    <li>레거시에서 통합 시스템으로 옮기는 전환 계획 수립</li>
                     <li>OMS 재구성 기획, 설계, 리뷰</li>
                 </ul>
             </div>
@@ -85,7 +86,7 @@
                         <h4>시스템 경계와 연동</h4>
                         <ul>
                             <li>OMS가 출고요청을 보내면 통합 시스템이 받을지 거절할지 정하고, 그 뒤 창고 작업은 전부 통합 시스템이 처리</li>
-                            <li>출고요청만 동기 API로 받고, 상품정보, 입고예정, 출고상태, 재고흐름 등 나머지 연동은 MSK 이벤트로 처리</li>
+                            <li>입고예정, 반품처럼 거절 사유를 바로 알려야 하는 요청은 동기 API, 몰릴 수 있는 출고요청은 먼저 받고 순서대로 처리해 결과를 MSK 이벤트로 전달</li>
                             <li>이벤트는 아웃박스를 거쳐 발행해 DB 커밋과 이벤트 발행의 불일치 방지</li>
                         </ul>
                     </div>
@@ -118,6 +119,15 @@
                             <li>전환 후 재고 수량과 재고 이동 이력 합계 차이 0</li>
                         </ul>
                     </div>
+                </div>
+            </div>
+            <div class="portfolio-gallery">
+                <div class="gallery-item gallery-item-wide">
+                    <picture>
+                        <source media="(max-width: 640px)" srcset="images/system-structure-mobile.png">
+                        <img src="images/system-structure.png" alt="통합 전후 시스템 구조" loading="lazy">
+                    </picture>
+                    <span class="gallery-caption">통합 전후 시스템 구조</span>
                 </div>
             </div>
             <div class="portfolio-tech">
@@ -843,7 +853,7 @@
     document.querySelectorAll('.gallery-item img').forEach(img => {
         img.addEventListener('click', () => {
             lightbox.classList.add('active');
-            lightboxImg.src = img.src;
+            lightboxImg.src = img.currentSrc || img.src;
             lightboxCaption.textContent = img.alt;
             document.body.style.overflow = 'hidden';
         });
